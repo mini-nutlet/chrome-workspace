@@ -1,0 +1,24 @@
+# Go
+service/workspace-service.exe
+service/workspace-service
+*.exe
+*.exe~
+
+# Node
+extension/node_modules/
+extension/dist/
+extension/tsconfig.tsbuildinfo
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Data
+*.db
+*.db-wal
+*.db-shm
+.workspace-service/

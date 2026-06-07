@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Workspace Browser Companion",
+  "version": "0.1.0",
+  "description": "Workspace-based tab management for developers",
+  "permissions": [
+    "tabs",
+    "bookmarks",
+    "history",
+    "storage",
+    "alarms",
+    "notifications",
+    "sidePanel",
+    "webNavigation"
+  ],
+  "action": {
+    "default_title": "Workspace Companion"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "options_page": "settings.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "quick-search": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+F"
+      },
+      "description": "Quick search workspace tabs"
+    }
+  },
+  "host_permissions": [
+    "http://127.0.0.1:7878/*"
+  ]
+}
