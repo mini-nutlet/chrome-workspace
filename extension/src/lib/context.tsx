@@ -393,11 +393,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
     if (allTabs.length === 0) return;
 
-    // Close each tab in the browser (by URL) and remove from the backend.
+    // Close each tab in the browser (by URL). The background worker's
+    // onRemoved handler will mark tabs as inactive in the backend —
+    // they stay in the workspace groups, just shown as closed.
     for (const tab of allTabs) {
       await api.closeBrowserTabByUrl(tab.url);
-      try { await api.removeTab(tab.window_id, tab.chrome_tab_id, currentWsId); } catch { /* ignore */ }
     }
+    // Give the background worker a moment to process onRemoved events.
+    await new Promise((r) => setTimeout(r, 300));
     await refreshTree();
   }, [currentWsId, tree, refreshTree]);
 
